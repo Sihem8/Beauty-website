@@ -1,0 +1,139 @@
+
+.hero {
+  position: relative;
+  min-height: 700px;
+  height: 90vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  color: white;
+  background: #33251f;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 19, 17, 0.78) 0%,
+    rgba(25, 19, 17, 0.42) 48%,
+    rgba(25, 19, 17, 0.08) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  padding: 0 9%;
+}
+
+.hero-subtitle {
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(48px, 6vw, 82px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 25px 0;
+}
+
+.hero h1 em {
+  color: #e8c9b5;
+  font-weight: 400;
+}
+
+.hero-content p {
+  max-width: 440px;
+  line-height: 1.8;
+  color: #eee5df;
+  font-size: 15px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.hero-btn.primary {
+  background: #d8b49e;
+  color: #2d211c;
+}
+
+.hero-btn.primary:hover {
+  background: #f0d7c5;
+}
+
+.hero-btn.secondary {
+  border: 1px solid white;
+  color: white;
+}
+
+.hero-btn.secondary:hover {
+  background: white;
+  color: #2d211c;
+}
+
+.hero-bottom {
+  position: absolute;
+  z-index: 2;
+  bottom: 30px;
+  left: 9%;
+  right: 9%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 650px;
+    height: 85vh;
+  }
+
+  .hero-content {
+    padding: 0 7%;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+
+
+
+  .hero-btn {
+    padding: 14px 16px;
+  }
+}

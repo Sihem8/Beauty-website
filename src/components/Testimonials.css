@@ -1,0 +1,125 @@
+
+.testimonials {
+  padding: 110px 8%;
+  background: #F8F5F0;
+}
+
+.testimonials-header {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.testimonials-header > span {
+  color: #927B64;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.testimonials-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 55px);
+  font-weight: 400;
+  color: #29231F;
+  margin: 15px 0;
+}
+
+.testimonials-header h2 em {
+  color: #927B64;
+}
+
+.testimonials-header > p {
+  color: #81776D;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.testimonial-card {
+  background: #FFFFFF;
+  padding: 35px 28px;
+  border: 1px solid #EEE7DE;
+  transition: transform 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+}
+
+.testimonial-quote {
+  color: #B69A78;
+  margin-bottom: 22px;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 5px;
+  color: #B69A78;
+  margin-bottom: 20px;
+}
+
+.testimonial-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #51463D;
+  min-height: 150px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-top: 1px solid #EDE5DB;
+  padding-top: 22px;
+  margin-top: 25px;
+}
+
+.testimonial-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #EDE5DB;
+  color: #927B64;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+}
+
+.testimonial-author h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #29231F;
+  margin-bottom: 5px;
+}
+
+.testimonial-author span {
+  font-size: 11px;
+  color: #927B64;
+}
+
+@media (max-width: 900px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonials {
+    padding: 75px 6%;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-text {
+    min-height: auto;
+  }
+}
