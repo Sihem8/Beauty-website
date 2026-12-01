@@ -16,6 +16,11 @@ function AdminLogin() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (!supabase) {
+      setError('Admin sign-in is unavailable. Configure the Supabase environment variables and reload.');
+      return;
+    }
+
     setLoading(true);
     setError('');
 

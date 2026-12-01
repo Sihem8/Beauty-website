@@ -1,0 +1,460 @@
+
+.services-management {
+  background: #fff;
+  padding: 30px;
+  border: 1px solid #eee8e0;
+  margin-bottom: 35px;
+}
+
+.services-management-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.services-management-header h2 {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 10px 0;
+}
+
+.services-management-header p {
+  font-size: 12px;
+  color: #8d8176;
+}
+
+.add-service-button,
+.save-service-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border: none;
+  background: #29231f;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.service-form-card {
+  padding: 25px;
+  background: #faf8f5;
+  border: 1px solid #eee8e0;
+  margin-bottom: 30px;
+}
+
+.service-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.service-form-header h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.service-form-header button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #8d8176;
+}
+
+.service-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-form-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.service-form-grid label {
+  font-size: 11px;
+  color: #62584f;
+}
+
+.service-form-grid input,
+.service-form-grid select,
+.service-form-grid textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e9e2da;
+  background: white;
+  outline: none;
+  font: inherit;
+  font-size: 12px;
+  color: #302821;
+}
+
+.service-form-grid input:focus,
+.service-form-grid select:focus,
+.service-form-grid textarea:focus {
+  border-color: #a58d76;
+}
+
+.service-description-field {
+  grid-column: 1 / -1;
+}
+
+.service-form-grid .service-active-checkbox {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-active-checkbox input {
+  width: auto;
+}
+
+.save-service-button {
+  margin-top: 20px;
+}
+
+.managed-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.managed-service-card {
+  padding: 23px;
+  border: 1px solid #eee8e0;
+  background: white;
+}
+
+.managed-service-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.managed-service-icon {
+  width: 42px;
+  height: 42px;
+  background: #f5eee7;
+  color: #a58d76;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.service-active-badge {
+  font-size: 10px;
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+.service-active-badge.active {
+  background: #e8f4eb;
+  color: #458153;
+}
+
+.service-active-badge.inactive {
+  background: #f1eeeb;
+  color: #8d8176;
+}
+
+.managed-service-category {
+  color: #a58d76;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.managed-service-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 400;
+  margin: 9px 0;
+}
+
+.managed-service-card p {
+  min-height: 38px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #8d8176;
+}
+
+.managed-service-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0;
+  padding-top: 15px;
+  border-top: 1px solid #f0ece7;
+}
+
+.managed-service-details strong {
+  font-family: Georgia, serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.managed-service-details span {
+  color: #8d8176;
+  font-size: 11px;
+}
+
+.managed-service-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.managed-service-actions button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #eee8e0;
+  background: white;
+  color: #62584f;
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.managed-service-actions .delete-service-button {
+  margin-left: auto;
+  color: #b34f4f;
+}
+
+.services-management-empty {
+  text-align: center;
+  padding: 55px 20px;
+  color: #a58d76;
+}
+
+.services-management-empty h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #302821;
+  margin: 15px 0 8px;
+}
+
+.services-management-empty p,
+.services-management-message {
+  font-size: 12px;
+  color: #8d8176;
+}
+
+.services-management-error {
+  padding: 12px;
+  margin-bottom: 15px;
+  background: #fbeaea;
+  color: #b34f4f;
+  font-size: 12px;
+}
+
+@media (max-width: 950px) {
+  .managed-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .services-management {
+    padding: 18px;
+  }
+
+  .services-management-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .service-form-grid,
+  .managed-services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Service image upload */
+
+.service-image-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.service-image-preview {
+  width: 100%;
+  max-width: 320px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e8dfd5;
+}
+
+.service-image-placeholder {
+  width: 100%;
+  max-width: 320px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f7f3ef;
+  border: 1px dashed #cbbcaf;
+  border-radius: 12px;
+  color: #8b7766;
+}
+
+.service-image-upload input[type="file"] {
+  max-width: 320px;
+}
+
+.service-image-upload small {
+  color: #88796e;
+  font-size: 12px;
+}
+
+.managed-service-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px 12px 0 0;
+  display: block;
+}
+
+/* Styles for the service list rendered inside the admin dashboard. */
+.admin-services-panel {
+  min-width: 0;
+  margin-bottom: 30px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #eee8e0;
+}
+
+.admin-services-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-services-header {
+  margin-bottom: 24px;
+}
+
+.admin-services-label,
+.admin-managed-service-category {
+  color: #a58d76;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.admin-services-header h2 {
+  margin: 8px 0;
+  color: #302821;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.admin-services-description {
+  max-width: 560px;
+  color: #8d8176;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.admin-services-message {
+  padding: 24px 0;
+  color: #8d8176;
+  font-size: 13px;
+}
+
+.admin-managed-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-managed-service-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eee8e0;
+  background: #fff;
+}
+
+.admin-managed-service-image-wrap {
+  position: relative;
+  height: 185px;
+  background: #f5eee7;
+}
+
+.admin-managed-service-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-managed-service-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  background: rgba(248, 245, 240, 0.92);
+  color: #665746;
+  font-size: 10px;
+}
+
+.admin-managed-service-content {
+  padding: 18px;
+}
+
+.admin-managed-service-content h3 {
+  margin: 7px 0 9px;
+  color: #302821;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.admin-managed-service-content p {
+  min-height: 42px;
+  color: #8d8176;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.admin-managed-service-bottom {
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #f0ece7;
+}
+
+.admin-managed-service-price {
+  color: #927b64;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (max-width: 950px) {
+  .admin-managed-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-services-panel {
+    padding: 18px;
+  }
+
+  .admin-managed-services-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

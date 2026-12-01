@@ -1,12 +1,36 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
+import { supabase } from '../lib/supabase';
 import './Navbar.css';
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [salonName, setSalonName] = useState('AURELLE');
+
   const { language, setLanguage, t } = useLanguage();
+
+  useEffect(() => {
+    const fetchSalonName = async () => {
+      const { data, error } = await supabase
+        .from('salon_settings')
+        .select('salon_name')
+        .eq('id', 1)
+        .single();
+
+      if (error) {
+        console.error('Salon name loading error:', error);
+        return;
+      }
+
+      if (data?.salon_name) {
+        setSalonName(data.salon_name);
+      }
+    };
+
+    fetchSalonName();
+  }, []);
 
   const links = [
     { name: t('home'), href: '#home' },
@@ -19,7 +43,9 @@ function Navbar() {
   return (
     <header className="navbar">
       <a href="#home" className="navbar-logo">
-        <span className="logo-name">AURELLE<span>.</span></span>
+        <span className="logo-name">
+          {salonName}<span>.</span>
+        </span>
         <small>{t('brandTagline')}</small>
       </a>
 

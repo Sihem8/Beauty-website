@@ -1,48 +1,99 @@
 
+import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+
 import faceImage from '../assets/images/face.jpeg';
 import hairImage from '../assets/images/hair.jpeg';
 import nailsImage from '../assets/images/nails.jpeg';
 import bodyImage from '../assets/images/body.jpeg';
+
 import { useLanguage } from './LanguageContext';
+import { supabase } from '../lib/supabase';
+
 import './Services.css';
 
 function Services() {
   const { t } = useLanguage();
 
-  const services = [
-    {
-      number: '01',
-      title: t('facialTitle'),
-      description: t('facialDescription'),
-      price: '80 DT',
-      image: faceImage,
-    },
-    {
-      number: '02',
-      title: t('hairTitle'),
-      description: t('hairDescription'),
-      price: '60 DT',
-      image: hairImage,
-    },
-    {
-      number: '03',
-      title: t('nailsTitle'),
-      description: t('nailsDescription'),
-      price: '35 DT',
-      image: nailsImage,
-    },
-    {
-      number: '04',
-      title: t('bodyTitle'),
-      description: t('bodyDescription'),
-      price: '100 DT',
-      image: bodyImage,
-    },
-  ];
+  const [services, setServices] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch active services from Supabase
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('services')
+          .select('*')
+          .eq('active', true)
+          .order('created_at', { ascending: true });
+
+        if (error) {
+          console.error('Error fetching services:', error);
+          return;
+        }
+
+        console.log('Services loaded:', data);
+        setServices(data || []);
+
+      } catch (error) {
+        console.error('Services error:', error);
+
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (supabase) {
+      fetchServices();
+    } else {
+      console.error('Supabase is not configured.');
+      setLoading(false);
+    }
+  }, []);
+
+  // Select the correct image for each service
+  const getServiceImage = (service) => {
+    const imageUrl = service.image_url?.trim();
+
+    // Use uploaded Supabase Storage images when a complete URL exists
+    if (
+      imageUrl?.startsWith('https://') ||
+      imageUrl?.startsWith('http://')
+    ) {
+      return imageUrl;
+    }
+
+    // Use original local images as fallback
+    const category = `${service.category || ''} ${service.name || ''}`.toLowerCase();
+
+    if (category.includes('hair')) {
+      return hairImage;
+    }
+
+    if (category.includes('nail')) {
+      return nailsImage;
+    }
+
+    if (
+      category.includes('facial') ||
+      category.includes('face') ||
+      category.includes('skin')
+    ) {
+      return faceImage;
+    }
+
+    if (category.includes('body')) {
+      return bodyImage;
+    }
+
+    return bodyImage;
+  };
 
   return (
     <section className="services" id="services">
+
+      {/* Services Header */}
       <div className="services-header">
         <div>
           <span className="services-subtitle">
@@ -57,44 +108,90 @@ function Services() {
         <p>{t('servicesDescription')}</p>
       </div>
 
-      <div className="services-grid">
-        {services.map((service) => (
-          <article className="service-card" key={service.number}>
-            <div className="service-image">
-              <img src={service.image} alt={service.title} />
+      {/* Loading State */}
+      {loading ? (
+        <p>{t('servicesLoading') || 'Loading services...'}</p>
 
-              <span className="service-number">{service.number}</span>
+      ) : services.length === 0 ? (
 
-              <a
-                href="#booking"
-                className="service-arrow"
-                aria-label={`${t('bookNow')} ${service.title}`}
-              >
-                <ArrowUpRight size={20} />
-              </a>
-            </div>
+        /* Empty State */
+        <p>{t('servicesEmpty') || 'No services available.'}</p>
 
-            <div className="service-info">
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+      ) : (
 
-              <div className="service-bottom">
-                <span>{t('from')} {service.price}</span>
-                <a href="#booking">{t('bookNow')}</a>
+        /* Services Cards */
+        <div className="services-grid">
+
+          {services.map((service, index) => (
+            <article className="service-card" key={service.id}>
+
+              <div className="service-image">
+
+                <img
+                  src={getServiceImage(service)}
+                  alt={service.name}
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.onerror = null;
+                    event.currentTarget.src = getServiceImage({
+                      ...service,
+                      image_url: null,
+                    });
+                  }}
+                />
+
+                <span className="service-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <a
+                  href="#booking"
+                  className="service-arrow"
+                  aria-label={`${t('bookNow')} ${service.name}`}
+                >
+                  <ArrowUpRight size={20} />
+                </a>
+
               </div>
-            </div>
-          </article>
-        ))}
-      </div>
 
+              <div className="service-info">
+
+                <h3>{service.name}</h3>
+
+                <p>{service.description}</p>
+
+                <div className="service-bottom">
+
+                  <span>
+                    {t('from')} {service.price} DT
+                  </span>
+
+                  <a href="#booking">
+                    {t('bookNow')}
+                  </a>
+
+                </div>
+
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+      )}
+
+      {/* Services Footer */}
       <div className="services-footer">
+
         <span>{t('servicesFooter')}</span>
 
         <a href="#booking">
           {t('allTreatments')}
           <ArrowUpRight size={16} />
         </a>
+
       </div>
+
     </section>
   );
 }
