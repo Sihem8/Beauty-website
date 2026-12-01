@@ -94,7 +94,37 @@
 
 
 @media (max-width: 768px) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 75px 6%;
+  }
+
   .about-image {
-    transform: translateX(0);
+    height: min(470px, 62vh);
+  }
+
+  .about-content {
+    max-width: 620px;
+  }
+
+  .about-content h2 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+
+  .about-image-caption {
+    left: 16px;
+    bottom: 16px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 980px) {
+  .about {
+    gap: 45px;
+    padding: 90px 6%;
+  }
+
+  .about-image {
+    height: 470px;
   }
 }

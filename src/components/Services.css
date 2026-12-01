@@ -176,7 +176,7 @@
   }
 
   .service-image {
-    height: 340px;
+    height: clamp(280px, 92vw, 360px);
   }
 
   .services-footer {

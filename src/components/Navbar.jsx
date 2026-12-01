@@ -27,11 +27,16 @@ function Navbar() {
         className="menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
         aria-label={t('menuToggle')}
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
       >
         {menuOpen ? <X /> : <Menu />}
       </button>
 
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>
+      <nav
+        id="primary-navigation"
+        className={menuOpen ? 'nav-links open' : 'nav-links'}
+      >
         {links.map((link) => (
           <a
             key={link.href}

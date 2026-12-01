@@ -156,12 +156,12 @@
   }
 
   .footer-main {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 40px 25px;
   }
 
   .footer-brand {
-    grid-column: span 2;
+    grid-column: auto;
   }
 
   .footer-bottom {

@@ -26,6 +26,17 @@ body {
   min-width: 320px;
 }
 
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 button, input, textarea {
   font: inherit;
 }

@@ -121,6 +121,8 @@ footerRights: 'All rights reserved.',
 footerPrivacy: 'Privacy Policy',
 footerTerms: 'Terms & Conditions',
 footerMade: 'Designed with elegance.',  
+bookingError: "Something went wrong. Please try again.",
+bookingSending: "Sending...",
 },
   fr: {
     home: 'Accueil',
@@ -239,6 +241,8 @@ footerRights: 'Tous droits réservés.',
 footerPrivacy: 'Politique de confidentialité',
 footerTerms: 'Conditions générales',
 footerMade: 'Créé avec élégance.',  
+bookingError: "Une erreur s'est produite. Veuillez réessayer.",
+bookingSending: "Envoi en cours...",
 },
 };
 
