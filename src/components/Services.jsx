@@ -9,6 +9,7 @@ import bodyImage from '../assets/images/body.jpeg';
 
 import { useLanguage } from './LanguageContext';
 import { supabase } from '../lib/supabase';
+import { withoutHairstyleService } from '../lib/serviceFilters';
 
 import './Services.css';
 
@@ -34,7 +35,7 @@ function Services() {
         }
 
         console.log('Services loaded:', data);
-        setServices(data || []);
+        setServices(withoutHairstyleService(data));
 
       } catch (error) {
         console.error('Services error:', error);

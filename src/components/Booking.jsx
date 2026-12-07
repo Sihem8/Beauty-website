@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from './LanguageContext';
 import { supabase } from '../lib/supabase';
+import { withoutHairstyleService } from '../lib/serviceFilters';
 import './Booking.css';
 
 function Booking() {
@@ -34,7 +35,7 @@ function Booking() {
           .order('name');
 
         if (error) throw error;
-        setServices(data || []);
+        setServices(withoutHairstyleService(data));
       } catch (err) {
         console.error('Error fetching services:', err);
       } finally {
