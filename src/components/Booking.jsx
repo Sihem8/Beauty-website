@@ -32,7 +32,7 @@ function Booking() {
           .from('services')
           .select('*')
           .eq('active', true)
-          .order('name');
+          .order('created_at', { ascending: true });
 
         if (error) throw error;
         setServices(withoutHairstyleService(data));
