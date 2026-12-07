@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -7,6 +7,19 @@ import './AdminLogin.css';
 
 function AdminLogin() {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const redirectIfAdmin = async () => {
+      if (!supabase) return;
+
+      const { data } = await supabase.auth.getUser();
+      if (data.user?.id === '135d57dd-b1ed-4a90-aa20-de867b0ed685') {
+        navigate('/admin/dashboard', { replace: true });
+      }
+    };
+
+    redirectIfAdmin();
+  }, [navigate]);
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
